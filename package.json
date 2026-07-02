@@ -1,0 +1,39 @@
+{
+  "name": "langchain-ts-fundamentals",
+  "version": "1.0.0",
+  "description": "An educational project demonstrating the fundamentals of LangChain in TypeScript, including prompts, memory, RAG, agents, and LangSmith integration.",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "tsx src/index.ts",
+    "demo:model": "tsx src/1_model_setup.ts",
+    "demo:memory": "tsx src/2_memory.ts",
+    "demo:rag": "tsx src/3_rag.ts",
+    "demo:agent": "tsx src/4_agent.ts"
+  },
+  "keywords": [
+    "langchain",
+    "typescript",
+    "llm",
+    "rag",
+    "agents",
+    "langsmith"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@langchain/core": "^0.3.0",
+    "@langchain/google-genai": "^0.1.0",
+    "@langchain/openai": "^0.3.0",
+    "@langchain/textsplitters": "^0.1.0",
+    "dotenv": "^16.4.5",
+    "langchain": "^0.3.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.9",
+    "tsx": "^4.16.2",
+    "typescript": "^5.5.2"
+  }
+}
