@@ -1,34 +1,33 @@
-# 🚀 LangChain TypeScript Fundamentals & Tracing Guide
+# 🚀 LangChain Core Playbook & Tracing Guide
 
-Welcome to the **LangChain TypeScript Fundamentals** repository! This project is designed as an educational playground and practical assignment workspace. It demonstrates the essential patterns of building modern, state-of-the-art AI applications in TypeScript using **LangChain (v0.2/v0.3)** and monitoring them with **LangSmith**.
+Welcome to the **LangChain Core Playbook** repository! This project serves as an interactive playground demonstrating core LLM engineering patterns in TypeScript using **LangChain (v0.3)** and monitoring them with **LangSmith**.
 
-Here, you will learn why LangChain is a staple of AI engineering, how to structure prompt/memory/retrieval systems, how to build tool-calling agents, and how to use LangSmith traces to inspect and debug complex LLM reasoning chains.
+This refactored playground demonstrates how to structure prompt/memory/retrieval systems, build autonomous tool-calling agents, and use LangSmith traces to inspect and debug complex LLM reasoning flows.
 
 ---
 
 ## 📚 Table of Contents
-1. [What is LangChain and Why Use It?](#-what-is-langchain-and-why-use-it)
-2. [Structuring LLM Applications in TypeScript](#-structuring-llm-applications-in-typescript)
-3. [Project Overview & Walkthrough](#-project-overview--walkthrough)
-4. [Setting Up and Running the Code](#-setting-up-and-running-the-code)
-5. [Debugging and Inspecting with LangSmith](#-debugging-and-inspecting-with-langsmith)
+1. [Core Abstractions & LangChain Benefits](#-core-abstractions--langchain-benefits)
+2. [Structuring TypeScript LLM Applications](#-structuring-typescript-llm-applications)
+3. [Playbook Overview & Walkthrough](#-playbook-overview--walkthrough)
+4. [Setting Up and Running Demos](#-setting-up-and-running-demos)
+5. [Telemetry & Debugging with LangSmith](#-telemetry--debugging-with-langsmith)
 
 ---
 
-## 💡 What is LangChain and Why Use It?
+## 💡 Core Abstractions & LangChain Benefits
 
 In its simplest form, building an LLM app seems like a matter of making an API request. However, as applications scale and incorporate external data (RAG) and dynamic actions (agents), developers face several systemic challenges:
 
-### The Problems LangChain Solves
-* **LLM Provider Agnosticism:** LLM providers (Google Gemini, OpenAI, Anthropic, Cohere) have different API signatures and structures. LangChain provides a unified abstraction (`BaseChatModel`) allowing you to swap models in one line of code without rewritng your application logic.
+* **LLM Provider Agnosticism:** LLM providers (Google Gemini, OpenAI, Anthropic) have different API signatures. LangChain provides a unified abstraction (`BaseChatModel`) allowing you to swap models in one line of code without rewriting your application logic.
 * **Composability (LCEL):** LangChain Expression Language (LCEL) allows you to declare execution chains using the pipe operator (`.pipe()`). This automatically supports synchronous, asynchronous, streaming, and batch execution out of the box.
 * **Statelessness of Models:** LLMs have no memory. LangChain abstracts chat history management through unified interfaces like `RunnableWithMessageHistory` and automatic storage connectors.
-* **Retrieval-Augmented Generation (RAG):** Providing private data (PDFs, docs, APIs) to an LLM requires loading, splitting, embedding, and semantic indexing. LangChain standardizes these steps with Document Loaders, Text Splitters, Embedding models, and Vector Stores.
+* **Retrieval-Augmented Generation (RAG):** Providing private data (manuals, docs) to an LLM requires loading, splitting, embedding, and semantic indexing. LangChain standardizes these steps with Document loaders, Text splitters, Embedding models, and Vector stores.
 * **Agentic Execution:** Standard LLM code runs linearly. An **Agent** uses the LLM as a "reasoning engine" to interact with tools (e.g. databases, calculators, external APIs) in an autonomous loop until the user request is resolved.
 
 ---
 
-## 🛠️ Structuring LLM Applications in TypeScript
+## 🛠️ Structuring TypeScript LLM Applications
 
 A modern LangChain application in TypeScript requires proper configuration to utilize **ES Modules (ESM)**, async/await streams, and path resolutions.
 
@@ -37,73 +36,74 @@ A modern LangChain application in TypeScript requires proper configuration to ut
    * `"target": "ES2022"`: Ensures compile-level compatibility with modern JavaScript features.
    * `"module": "NodeNext"` & `"moduleResolution": "NodeNext"`: Enables native Node.js ESM import conventions (such as appending `.js` extensions to local typescript imports).
 2. **`package.json`**:
-   * Standardizes dev scripts to execute typescript files directly without manual compiling by using `ts-node`.
+   * Standardizes dev scripts to execute typescript files directly without manual compiling by using `tsx`.
 3. **Environment Setup**:
    * Uses `dotenv` to safely load API keys (`GOOGLE_API_KEY`, `OPENAI_API_KEY`, etc.) and LangSmith trace options, preventing secrets from leaking into the repository.
 
 ---
 
-## 📂 Project Overview & Walkthrough
+## 📂 Playbook Overview & Walkthrough
 
 The project is divided into four sequential modules inside `src/`. Each demo demonstrates a core LangChain capability.
 
 ### 📁 Codebase Directory Layout
 ```
 ├── src/
-│   ├── config.ts         # Central configuration, key validation, and LLM selection
-│   ├── 1_model_setup.ts  # Demo 1: Direct model invocation, prompt templates, and streaming
-│   ├── 2_memory.ts       # Demo 2: Stateful conversation and isolated session history
-│   ├── 3_rag.ts          # Demo 3: Doc splitting, embedding generation, Vector Store, & RAG QA
-│   ├── 4_agent.ts        # Demo 4: Tool-calling agent, Zod schemas, and safety-critical execution
-│   └── index.ts          # Interactive CLI wrapper to run all modules
-├── package.json          # Node project configurations & dependencies
-├── tsconfig.json         # TypeScript compiler configurations
-├── .env.example          # Template for required environment variables
-└── README.md             # This educational instruction manual
+│   ├── env_config.ts             # Central configuration, key validation, and LLM selection
+│   ├── model_pipeline.ts         # Demo 1: Direct model invocation, prompt templates, and streaming
+│   ├── chat_history_manager.ts   # Demo 2: Stateful conversation and isolated session history
+│   ├── document_retriever.ts     # Demo 3: Doc splitting, embedding generation, Vector Store, & RAG QA
+│   ├── operations_agent.ts       # Demo 4: Tool-calling agent, Zod schemas, and safety-critical execution
+│   └── playground_cli.ts         # Interactive CLI wrapper to run all modules
+├── package.json                  # Node project configurations & dependencies
+├── tsconfig.json                 # TypeScript compiler configurations
+├── .env.example                  # Template for required environment variables
+└── README.md                     # This instructions playbook
 ```
 
 ---
 
 ### 🧩 Module Walkthrough
 
-#### 1️⃣ Model Setup & Prompt Flow (`src/1_model_setup.ts`)
+#### 1️⃣ Model Setup & Prompt Flow (`src/model_pipeline.ts`)
 Demonstrates how prompt templates parse static instructions and inject variables.
 ```typescript
 const prompt = ChatPromptTemplate.fromMessages([
-  ["system", "You are an AI Coding Coach. Explain concepts in a concise manner using emojis."],
-  ["human", "Explain what the {concept} is in software engineering."]
+  ["system", "You are an expert Technology Concept Synthesizer. Explain the concept in a structured, professional, and clear manner."],
+  ["human", "Deconstruct the core architectural elements of the software concept '{concept}'."]
 ]);
 const chain = prompt.pipe(model).pipe(new StringOutputParser());
 ```
-* **Why it matters:** The pipe sequence creates a declarative, type-safe execution graph that can easily support **streaming outputs** chunk-by-chunk for low-latency web interfaces.
+* **Why it matters:** The pipe sequence creates a declarative, type-safe execution graph that can easily support **streaming outputs** chunk-by-chunk for low-latency interfaces.
 
-#### 2️⃣ Stateful Memory & Chat History (`src/2_memory.ts`)
+#### 2️⃣ Stateful Memory & Chat History (`src/chat_history_manager.ts`)
 Since LLM APIs are stateless, we wrap the LCEL chain in `RunnableWithMessageHistory` to manage state automatically.
 ```typescript
-const chainWithMemory = new RunnableWithMessageHistory({
+const dynamicMemoryChain = new RunnableWithMessageHistory({
   runnable: chain,
-  getMessageHistory: (sessionId) => getSessionHistory(sessionId),
+  getMessageHistory: (sessionId) => getLabSessionHistory(sessionId),
   inputMessagesKey: "input",
   historyMessagesKey: "history",
 });
 ```
-* **Why it matters:** It keeps track of previous inputs and outputs, injecting them into the `MessagesPlaceholder("history")` slot. It ensures session isolation (e.g. Alice's conversation doesn't leak into Bob's conversation).
+* **Why it matters:** It keeps track of previous inputs and outputs, injecting them into the `MessagesPlaceholder("history")` slot. It ensures session isolation (e.g. Dr. Harrison's material science context does not leak into Dr. Kovac's superconductivity context).
 
-#### 3️⃣ Context Management & RAG (`src/3_rag.ts`)
+#### 3️⃣ Context Management & RAG (`src/document_retriever.ts`)
 Demonstrates context loading, document splitting with `RecursiveCharacterTextSplitter`, generating vector embeddings using Google/OpenAI embedding APIs, and performing semantic search queries using `MemoryVectorStore`.
+* **Domain Theme:** Operations manual for **ThermoFlux-800 thermal coolant sealant** developed by **Aether Fusion Systems**.
 * **Why it matters:** RAG allows LLMs to query proprietary databases or manuals. It sets a context window where the model is constrained to answer *only* based on the retrieved documents, preventing hallucinations.
 
-#### 4️⃣ Tool-Calling Agent (`src/4_agent.ts`)
+#### 4️⃣ Tool-Calling Agent (`src/operations_agent.ts`)
 Creates a reactive, autonomous agent using LangChain's standard `createToolCallingAgent` and runs it using `AgentExecutor`.
 * **Available Tools:**
-  1. `calculateProductUsage`: Uses Zod to parse `areaInSqMeters` and runs math to calculate paint coverage.
-  2. `getChamberStatus`: Fetches real-time mocked chamber telemetry (e.g. temperature, alert color light).
-  3. `triggerEmergencyEvacuation`: Sound alarms and shuts down generators if telemetry indicates critical conditions.
-* **Why it matters:** It showcases **multi-step reasoning**. When the user asks: *"I'm hearing weird vibrations from Chamber-303, check its status and let me know if we need to do anything,"* the agent calls `getChamberStatus` first. Seeing status `Critical` and light `Flashing Red`, it determines that it must trigger the `triggerEmergencyEvacuation` tool, completes the alarm activation, and outputs the final response.
+  1. `calculateCoolantRequirements`: Uses Zod to parse `areaInSqMeters` and calculates sealant container volume.
+  2. `getCoreTelemetry`: Fetches real-time reactor core status updates (e.g., core temperature, safety beacon alert light).
+  3. `triggerCoreShutdown`: Initiates emergency cooldown sequence if telemetry indicates a containment seal failure.
+* **Why it matters:** It showcases **multi-step reasoning**. When the user asks: *"We are observing anomalous heat signatures from core-303. Check its current telemetry and perform any required safety actions immediately,"* the agent calls `getCoreTelemetry` first. Seeing status `Critical` and beacon alert light `Flashing Red`, it determines that it must trigger the `triggerCoreShutdown` tool, completes the shutdown activation, and outputs the final response.
 
 ---
 
-## ⚡ Setting Up and Running the Code
+## ⚡ Setting Up and Running Demos
 
 ### Prerequisites
 * [Node.js](https://nodejs.org/) (v18 or higher recommended)
@@ -132,7 +132,7 @@ npm install
    LANGCHAIN_TRACING_V2=true
    LANGCHAIN_ENDPOINT=https://api.smith.langchain.com
    LANGCHAIN_API_KEY=lsv2_pt_...
-   LANGCHAIN_PROJECT=langchain-typescript-fundamentals
+   LANGCHAIN_PROJECT=langchain-core-playbook
    ```
 
 ### Step 3: Run the Demos!
@@ -143,15 +143,15 @@ You can run any demo directly using the npm scripts:
   ```
 * **Run Individual Demos directly:**
   ```bash
-  npm run demo:model     # Runs Model & LCEL Streaming
-  npm run demo:memory    # Runs Session-Isolated Memory
-  npm run demo:rag       # Runs Doc Retrieval & QA
-  npm run demo:agent     # Runs Autonomous Operations Agent
+  npm run demo:pipeline    # Runs Model Pipeline & LCEL Streaming
+  npm run demo:history     # Runs Session-Isolated History Manager
+  npm run demo:retriever   # Runs Doc Retrieval & RAG
+  npm run demo:agent       # Runs Autonomous Operations Agent
   ```
 
 ---
 
-## 🔍 Debugging and Inspecting with LangSmith
+## 🔍 Telemetry & Debugging with LangSmith
 
 When you run complex chains or multi-step agents, it can be extremely difficult to see what is happening "under the hood." 
 
@@ -159,7 +159,7 @@ When you run complex chains or multi-step agents, it can be extremely difficult 
 
 This is where **LangSmith** becomes invaluable. By setting `LANGCHAIN_TRACING_V2=true` in your `.env` file, every run of your LangChain components is automatically recorded in your LangSmith dashboard.
 
-### 🌟 4 Key Ways LangSmith Helps You Debug:
+### 🌟 Key Ways LangSmith Helps You Debug:
 
 #### 1. Visualizing the Execution Tree (Trace Graph)
 In the LangSmith dashboard, complex pipelines are laid out as nested trees. For instance, in our **RAG Demo (Demo 3)**, you can see:
@@ -170,26 +170,15 @@ In the LangSmith dashboard, complex pipelines are laid out as nested trees. For 
 * The raw tokens generated by the LLM.
 
 #### 2. Inspecting Agent Tool-Calling Loops
-For the **Agent Demo (Demo 4)**, the execution flow is dynamic. LangSmith displays the steps as a loop:
-1. **Model Call 1:** Input is parsed, LLM returns a JSON request to call `getChamberStatus` with `chamberId: "chamber-303"`.
-2. **Tool Execution:** The console shows the local JS function `getChamberStatus` executes and returns the status string.
-3. **Model Call 2:** The LLM receives the status string, notices it says `Critical` / `Flashing Red`, and returns a JSON request to call `triggerEmergencyEvacuation` with `chamberId: "chamber-303"`.
-4. **Tool Execution:** The local evacuation alarm script is fired.
-5. **Model Call 3:** The LLM receives the evacuation success message, summarizes it, and presents it to the user.
+For the **Operations Agent Demo (Demo 4)**, the execution flow is dynamic. LangSmith displays the steps as a loop:
+1. **Model Call 1:** Input is parsed, LLM returns a JSON request to call `getCoreTelemetry` with `coreId: "core-303"`.
+2. **Tool Execution:** The console shows the local JS function `getCoreTelemetry` executes and returns the status string.
+3. **Model Call 2:** The LLM receives the status string, notices it says `Critical` / `Flashing Red`, and returns a JSON request to call `triggerCoreShutdown` with `coreId: "core-303"`.
+4. **Tool Execution:** The local core shutdown safety function is fired.
+5. **Model Call 3:** The LLM receives the shutdown success message, summarizes it, and presents it to the user.
 *In LangSmith, you can click on each individual model call and tool execution to verify the exact inputs, outputs, schemas, and token costs.*
 
 #### 3. Diagnosing Failures & Latency
 * **Errors:** If a tool throws a syntax error, or if your database query fails, LangSmith will highlight that node in **Red** and output the full stack trace, making debugging instantaneous.
 * **Latency:** You can see exactly which node in your chain took the longest (e.g. did document retrieval take 10ms, while the LLM generation took 1800ms?).
 * **Token Costs:** LangSmith calculates the token count (input & output) for every call, allowing you to estimate and optimize API expenses.
-
-#### 4. Playground Mode & Prompt Tweak
-You can click any LLM call inside a LangSmith trace and hit the **"Playground"** button. This opens the exact prompt in a playground UI where you can modify the text, adjust temperature, and test different LLM models directly, helping you debug model hallucinations or improve prompt formatting without editing a single line of local code.
-
----
-
-### 🎓 Assignment Submission Checklist
-- [x] Clear explanation of LangChain abstractions.
-- [x] Correct TS configuration and dependency structures.
-- [x] Modular implementation of Models, LCEL, Memory, RAG, and Agents.
-- [x] Integration guides and description of LangSmith tracing logs.

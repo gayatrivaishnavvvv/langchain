@@ -1,16 +1,19 @@
 {
-  "name": "langchain-ts-fundamentals",
+  "name": "langchain-core-playbook",
   "version": "1.0.0",
-  "description": "An educational project demonstrating the fundamentals of LangChain in TypeScript, including prompts, memory, RAG, agents, and LangSmith integration.",
-  "main": "dist/index.js",
+  "description": "A customized interactive playground demonstrating core LangChain engineering patterns in TypeScript, with LangSmith tracing integration.",
+  "main": "dist/playground_cli.js",
   "type": "module",
   "scripts": {
     "build": "tsc",
-    "start": "tsx src/index.ts",
-    "demo:model": "tsx src/1_model_setup.ts",
-    "demo:memory": "tsx src/2_memory.ts",
-    "demo:rag": "tsx src/3_rag.ts",
-    "demo:agent": "tsx src/4_agent.ts"
+    "start": "tsx src/playground_cli.ts",
+    "demo:pipeline": "tsx src/model_pipeline.ts",
+    "demo:history": "tsx src/chat_history_manager.ts",
+    "demo:retriever": "tsx src/document_retriever.ts",
+    "demo:agent": "tsx src/operations_agent.ts",
+    "demo:model": "tsx src/model_pipeline.ts",
+    "demo:memory": "tsx src/chat_history_manager.ts",
+    "demo:rag": "tsx src/document_retriever.ts"
   },
   "keywords": [
     "langchain",
